@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>annika &amp; dan | Find Your Heirloom Bedding</title>
+  <title>annika &amp; dan | Find Your Bedding</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&display=swap" rel="stylesheet" />
@@ -355,4 +355,486 @@
     .pattern-olive-star {
       background-color: #6A7337;
       background-image:
-        radial-gradient(circle at 20%
+        radial-gradient(circle at 20% 30%, #9E2A47 5px, transparent 6px),
+        radial-gradient(circle at 70% 25%, #9E2A47 5px, transparent 6px),
+        radial-gradient(circle at 45% 70%, #9E2A47 5px, transparent 6px),
+        radial-gradient(circle at 85% 75%, #9E2A47 5px, transparent 6px);
+      background-size: 90px 90px;
+    }
+
+    .pattern-toile {
+      background-color: #F5F0E6;
+      background-image:
+        radial-gradient(circle at 25% 25%, rgba(158, 42, 71, 0.85) 8px, transparent 9px),
+        radial-gradient(circle at 32% 32%, rgba(158, 42, 71, 0.45) 14px, transparent 15px),
+        radial-gradient(circle at 75% 70%, rgba(158, 42, 71, 0.85) 8px, transparent 9px),
+        radial-gradient(circle at 82% 77%, rgba(158, 42, 71, 0.45) 14px, transparent 15px);
+      background-size: 100px 100px;
+    }
+
+    .pattern-plaid {
+      background-color: #8E9BAE;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(122, 59, 46, 0.45) 0 12px, transparent 12px 28px),
+        repeating-linear-gradient(90deg, rgba(122, 59, 46, 0.45) 0 12px, transparent 12px 28px),
+        repeating-linear-gradient(0deg, rgba(245, 240, 230, 0.5) 0 3px, transparent 3px 14px),
+        repeating-linear-gradient(90deg, rgba(245, 240, 230, 0.5) 0 3px, transparent 3px 14px);
+    }
+
+    .result-details {
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .result-details li {
+      list-style: none;
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      color: var(--umber-dark);
+      padding-left: 22px;
+      position: relative;
+    }
+
+    .result-details li:last-child { margin-bottom: 0; }
+
+    .result-details li::before {
+      content: "★";
+      color: var(--berry);
+      position: absolute;
+      left: 0;
+      font-size: 0.85rem;
+    }
+
+    .result-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Modal for "The Problem We Solve" */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 60, 51, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      background: var(--white);
+      max-width: 500px;
+      width: 100%;
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--umber);
+      position: relative;
+      z-index: 2;
+    }
+
+    footer a {
+      color: var(--berry);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .hidden { display: none !important; }
+
+    button:focus-visible, a:focus-visible {
+      outline: 3px solid var(--denim);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Decorative Brand SVGs (Stars & 4-Hole Duvet Button) -->
+  <svg class="bg-motif star-1" viewBox="0 0 24 24" fill="#9E2A47"><path d="M12 1.5l3.09 6.26L22 8.77l-5 4.87 1.18 6.88L12 17.27l-6.18 3.25L7 13.64 2 8.77l6.91-1.01L12 1.5z"/></svg>
+  <svg class="bg-motif star-2" viewBox="0 0 24 24" fill="#9E2A47"><path d="M12 1.5l3.09 6.26L22 8.77l-5 4.87 1.18 6.88L12 17.27l-6.18 3.25L7 13.64 2 8.77l6.91-1.01L12 1.5z"/></svg>
+  <svg class="bg-motif star-3" viewBox="0 0 24 24" fill="#9E2A47"><path d="M12 1.5l3.09 6.26L22 8.77l-5 4.87 1.18 6.88L12 17.27l-6.18 3.25L7 13.64 2 8.77l6.91-1.01L12 1.5z"/></svg>
+  <svg class="bg-motif button-1" viewBox="0 0 64 64" fill="none">
+    <circle cx="32" cy="32" r="28" fill="#9E2A47"/>
+    <circle cx="32" cy="32" r="21" stroke="#832039" stroke-width="2"/>
+    <circle cx="26" cy="26" r="2.5" fill="#F5F0E6"/>
+    <circle cx="38" cy="26" r="2.5" fill="#F5F0E6"/>
+    <circle cx="26" cy="38" r="2.5" fill="#F5F0E6"/>
+    <circle cx="38" cy="38" r="2.5" fill="#F5F0E6"/>
+  </svg>
+
+  <header>
+    <a href="#" class="brand-logo" id="brand-home">annika &amp; dan</a>
+    <button class="problem-pill" id="open-modal" type="button" aria-haspopup="dialog" aria-controls="problem-modal">Why Switch to a Duvet?</button>
+  </header>
+
+  <main>
+    <!-- SCREEN 1: INTRO -->
+    <section id="intro-screen">
+      <span class="script-note">Buy less. Love it longer.</span>
+      <h1>Your bed deserves better.</h1>
+      <p class="lead">
+        Most bedding is built to be replaced every two years—trapping heat, irritating skin, and creating synthetic waste. Take our 30-second quiz to find the 100% cotton duvet set tailored to how you sleep.
+      </p>
+
+      <div class="problem-banner">
+        <div class="problem-col bad">
+          <h4>The Basic Comforter</h4>
+          <p>Plastic-based polyester traps moisture, triggers breakouts, and wears out in 2 years.</p>
+        </div>
+        <div class="problem-col good">
+          <h4>The Annika &amp; Dan Duvet</h4>
+          <p>Biodegradable, breathable 100% cotton crafted to soften and stay with you for generations.</p>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="start-quiz" type="button">
+        Find My Sheets
+        <span>&rarr;</span>
+      </button>
+    </section>
+
+    <!-- SCREEN 2: QUIZ -->
+    <section id="quiz-screen" class="hidden">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="step-label">Question 1 of 4</span>
+          <span id="step-percent">25%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25">
+          <div class="progress-fill" id="progress-fill" style="width: 25%"></div>
+        </div>
+      </div>
+
+      <span class="script-note" id="question-kicker">Sleep Comfort</span>
+      <h2 id="question-title">How do you usually sleep at night?</h2>
+
+      <div class="options-grid" id="options-container" aria-live="polite"></div>
+
+      <div class="quiz-nav">
+        <button class="btn-secondary" id="back-btn" type="button">&larr; Back</button>
+        <span style="font-size: 0.85rem; color: var(--umber);">Select an option to continue</span>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT -->
+    <section id="result-screen" class="hidden">
+      <span class="result-badge">Your Perfect Match</span>
+      <h2 id="result-title">The Classic Ticking Stripe Set</h2>
+      <p class="lead" id="result-subtitle" style="margin-bottom: 10px;"></p>
+
+      <div class="fabric-preview" id="fabric-swatch">
+        <span class="fabric-tag" id="fabric-weave-tag">100% Breathable Cotton Percale</span>
+      </div>
+
+      <ul class="result-details" id="result-bullets"></ul>
+
+      <div class="result-actions">
+        <a href="https://www.annikaanddan.com" target="_blank" rel="noopener" class="btn-primary" style="text-decoration: none;">
+          Explore Collection &rarr;
+        </a>
+        <button class="btn-secondary" id="retake-quiz" type="button">Retake Quiz</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    cleaner, greener, &amp; 100% cotton &bull; <a href="https://www.annikaanddan.com" target="_blank" rel="noopener">www.annikaanddan.com</a>
+  </footer>
+
+  <!-- Problem Statement Modal -->
+  <div class="modal-overlay" id="problem-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-card">
+      <span class="script-note">The Problem We Solve</span>
+      <h2 id="modal-title" style="margin-bottom: 12px;">Bedding built to keep, not replace.</h2>
+      <p class="lead" style="font-size: 0.96rem; margin-bottom: 18px;">
+        Conventional comforters rely on synthetic microfibers that trap heat and bacteria, forcing shoppers to buy and discard bedding every few years. Annika &amp; Dan replaces disposable bedding with durable, 100% biodegradable cotton duvets—matching you to the right weave and pattern so you buy once and love it for decades.
+      </p>
+      <button class="btn-primary" id="close-modal" type="button">Got It</button>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+
+    const questions = [
+      {
+        kicker: "Step 1 • Temperature & Feel",
+        title: "How do you usually sleep at night?",
+        options: [
+          { title: "Hot sleeper — I kick off the covers", desc: "I need airy, crisp airflow that never traps heat.", key: "cool", color: "#22577A" },
+          { title: "Cozy & bundled — I love curling up", desc: "I want a soft, comforting drape that feels lived-in.", key: "cozy", color: "#6A7337" },
+          { title: "Sensitive skin — pure comfort first", desc: "I prefer gentle, breathable natural fibers.", key: "gentle", color: "#9E2A47" }
+        ]
+      },
+      {
+        kicker: "Step 2 • Bedroom Personality",
+        title: "Which vibe feels most like home?",
+        options: [
+          { title: "Timeless & Crisp", desc: "Classic stripes and effortless, lived-in simplicity.", key: "denim", color: "#22577A" },
+          { title: "Playful & Eclectic", desc: "Quality doesn't have to be boring—bring on signature prints.", key: "olive", color: "#6A7337" },
+          { title: "Romantic & Vintage", desc: "Storybook florals inspired by passed-down family linens.", key: "toile", color: "#9E2A47" },
+          { title: "Warm Cabin & Nostalgic", desc: "Earthy checks and cozy, year-round warmth.", key: "plaid", color: "#7A3B2E" }
+        ]
+      },
+      {
+        kicker: "Step 3 • Daily Ritual",
+        title: "How do you like making your bed?",
+        options: [
+          { title: "5-second morning shake", desc: "Just fluff the duvet—no tangled top sheets required.", key: "easy", color: "#9E2A47" },
+          { title: "Crisp & tailored", desc: "Clean lines that look fresh every morning.", key: "tailored", color: "#22577A" },
+          { title: "Pet- & family-proof", desc: "Built for everyday lounging and frequent laundry.", key: "durable", color: "#6A7337" }
+        ]
+      },
+      {
+        kicker: "Step 4 • Color Story",
+        title: "Pick the palette you're drawn to:",
+        options: [
+          { title: "Denim Blue & Unbleached Cream", desc: "Calm, breezy, and endlessly classic.", key: "denim", color: "#22577A" },
+          { title: "Moss Olive & Berry Starburst", desc: "Grounded earth tones with a playful crimson pop.", key: "olive", color: "#6A7337" },
+          { title: "Signature Berry Red & Warm Ivory", desc: "Warm, expressive, and unmistakably Annika & Dan.", key: "toile", color: "#9E2A47" },
+          { title: "Terracotta & Slate Check", desc: "Rich woven checks for cozy nights in.", key: "plaid", color: "#7A3B2E" }
+        ]
+      }
+    ];
+
+    const recommendations = {
+      denim: {
+        title: "The Classic Ticking Stripe Set",
+        subtitle: "Crisp denim-blue stripes woven for hot sleepers and effortless, breezy mornings.",
+        patternClass: "pattern-denim",
+        weaveTag: "100% Long-Staple Cotton • Cool & Crisp Percale",
+        bullets: [
+          "A crisp, breathable cotton feel for sleepers who prefer a cooler bed.",
+          "A signature four-hole button closure helps keep your duvet insert in place.",
+          "Classic yarn-dyed stripes bring a timeless look to your bedroom."
+        ]
+      },
+      olive: {
+        title: "The Moss Olive Starburst Set",
+        subtitle: "A playful olive-and-berry star print that proves everyday quality doesn't have to be boring.",
+        patternClass: "pattern-olive-star",
+        weaveTag: "100% Organic Cotton • Soft & Breathable",
+        bullets: [
+          "A soft, breathable natural-fiber option for everyday comfort.",
+          "A versatile look that brings a playful pop of color to your space.",
+          "A durable cotton choice designed to be enjoyed for years."
+        ]
+      },
+      toile: {
+        title: "The Crimson Botanical Toile Set",
+        subtitle: "Inspired by cherished family linens passed down through generations, reimagined in signature berry crimson.",
+        patternClass: "pattern-toile",
+        weaveTag: "100% Cotton • Soft Finish",
+        bullets: [
+          "A soft cotton feel for a comfortable, inviting bed.",
+          "A romantic botanical print inspired by heirloom linens.",
+          "A timeless pattern that makes your bed the centerpiece of the room."
+        ]
+      },
+      plaid: {
+        title: "The Fireside Check Plaid Set",
+        subtitle: "Warm terracotta and slate-blue checks for a cozy, relaxed bedroom.",
+        patternClass: "pattern-plaid",
+        weaveTag: "100% Combed Cotton • Cozy Woven Finish",
+        bullets: [
+          "A cozy woven texture with the breathability of cotton.",
+          "A practical pattern for everyday lounging and relaxed spaces.",
+          "A classic check that brings warmth and character to your room."
+        ]
+      }
+    };
+
+    const elements = {
+      intro: document.getElementById("intro-screen"),
+      quiz: document.getElementById("quiz-screen"),
+      result: document.getElementById("result-screen"),
+      stepLabel: document.getElementById("step-label"),
+      stepPercent: document.getElementById("step-percent"),
+      progressFill: document.getElementById("progress-fill"),
+      kicker: document.getElementById("question-kicker"),
+      questionTitle: document.getElementById("question-title"),
+      options: document.getElementById("options-container"),
+      back: document.getElementById("back-btn"),
+      resultTitle: document.getElementById("result-title"),
+      resultSubtitle: document.getElementById("result-subtitle"),
+      fabricSwatch: document.getElementById("fabric-swatch"),
+      fabricTag: document.getElementById("fabric-weave-tag"),
+      resultBullets: document.getElementById("result-bullets"),
+      modal: document.getElementById("problem-modal")
+    };
+
+    let currentStep = 0;
+    let answers = [];
+    let previousFocus = null;
+
+    function showScreen(screen) {
+      [elements.intro, elements.quiz, elements.result].forEach((section) => {
+        section.classList.toggle("hidden", section !== screen);
+      });
+    }
+
+    function startQuiz() {
+      currentStep = 0;
+      answers = [];
+      showScreen(elements.quiz);
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const question = questions[currentStep];
+      const total = questions.length;
+      const percent = Math.round(((currentStep + 1) / total) * 100);
+
+      elements.stepLabel.textContent = `Question ${currentStep + 1} of ${total}`;
+      elements.stepPercent.textContent = `${percent}%`;
+      elements.progressFill.style.width = `${percent}%`;
+      elements.progressFill.parentElement.setAttribute("aria-valuenow", String(percent));
+      elements.kicker.textContent = question.kicker;
+      elements.questionTitle.textContent = question.title;
+      elements.back.style.visibility = currentStep === 0 ? "hidden" : "visible";
+      elements.options.replaceChildren();
+
+      question.options.forEach((option) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "option-card";
+        button.classList.toggle("selected", answers[currentStep] === option.key);
+        button.setAttribute("aria-pressed", String(answers[currentStep] === option.key));
+
+        const swatch = document.createElement("span");
+        swatch.className = "swatch-dot";
+        swatch.style.backgroundColor = option.color;
+        swatch.setAttribute("aria-hidden", "true");
+
+        const copy = document.createElement("span");
+        const title = document.createElement("span");
+        title.className = "option-title";
+        title.textContent = option.title;
+        const description = document.createElement("span");
+        description.className = "option-desc";
+        description.textContent = option.desc;
+        copy.append(title, description);
+        button.append(swatch, copy);
+        button.addEventListener("click", () => selectOption(option.key));
+        elements.options.appendChild(button);
+      });
+
+      const firstOption = elements.options.querySelector("button");
+      if (firstOption) firstOption.focus();
+    }
+
+    function selectOption(key) {
+      answers[currentStep] = key;
+      if (currentStep < questions.length - 1) {
+        currentStep += 1;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentStep > 0) {
+        currentStep -= 1;
+        renderQuestion();
+      }
+    }
+
+    function getRecommendationKey() {
+      const styleKeys = Object.keys(recommendations);
+      const votes = Object.fromEntries(styleKeys.map((key) => [key, 0]));
+
+      // Bedroom style and preferred palette determine the visual recommendation.
+      [answers[1], answers[3]].forEach((answer) => {
+        if (Object.prototype.hasOwnProperty.call(votes, answer)) votes[answer] += 1;
+      });
+
+      const highestVote = Math.max(...Object.values(votes));
+      const tiedKeys = styleKeys.filter((key) => votes[key] === highestVote);
+      const paletteChoice = answers[3];
+      return tiedKeys.includes(paletteChoice) ? paletteChoice : tiedKeys[0] || "denim";
+    }
+
+    function showResult() {
+      const recommendation = recommendations[getRecommendationKey()];
+      elements.resultTitle.textContent = recommendation.title;
+      elements.resultSubtitle.textContent = recommendation.subtitle;
+      elements.fabricTag.textContent = recommendation.weaveTag;
+      elements.fabricSwatch.className = `fabric-preview ${recommendation.patternClass}`;
+      elements.resultBullets.replaceChildren();
+
+      recommendation.bullets.forEach((bullet) => {
+        const item = document.createElement("li");
+        item.textContent = bullet;
+        elements.resultBullets.appendChild(item);
+      });
+
+      showScreen(elements.result);
+      elements.resultTitle.focus?.();
+    }
+
+    function resetQuiz() {
+      currentStep = 0;
+      answers = [];
+      showScreen(elements.intro);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function openModal() {
+      previousFocus = document.activeElement;
+      elements.modal.classList.add("open");
+      elements.modal.setAttribute("aria-hidden", "false");
+      document.getElementById("close-modal").focus();
+    }
+
+    function closeModal() {
+      elements.modal.classList.remove("open");
+      elements.modal.setAttribute("aria-hidden", "true");
+      if (previousFocus && typeof previousFocus.focus === "function") previousFocus.focus();
+    }
+
+    document.getElementById("start-quiz").addEventListener("click", startQuiz);
+    document.getElementById("back-btn").addEventListener("click", prevQuestion);
+    document.getElementById("retake-quiz").addEventListener("click", resetQuiz);
+    document.getElementById("brand-home").addEventListener("click", (event) => {
+      event.preventDefault();
+      resetQuiz();
+    });
+    document.getElementById("open-modal").addEventListener("click", openModal);
+    document.getElementById("close-modal").addEventListener("click", closeModal);
+
+    elements.modal.addEventListener("click", (event) => {
+      if (event.target === elements.modal) closeModal();
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && elements.modal.classList.contains("open")) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
